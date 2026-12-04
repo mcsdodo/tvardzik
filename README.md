@@ -22,7 +22,8 @@ Each block has two grid areas: `--d` for desktop (24 columns) and `--m` for phon
 
 ## Limits of the demo
 
-- One album is complete: Lívia & Dano. The other tiles open the same album, with a notice.
+- The photos of 17 albums load from the Squarespace image server (`images.squarespace-cdn.com`).
+  Copy them before the Squarespace plan ends. The album Lívia & Dano is already in this repository.
 - The contact form does not send data.
 - The private client galleries are not included.
 - `noindex` and [robots.txt](./docs/robots.txt) keep the copy out of search engines. Remove both before a real launch.

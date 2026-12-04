@@ -88,7 +88,6 @@ $$('.video').forEach(v => v.addEventListener('click', () => {
 
 /* Parts that the demo does not include */
 const NOTES = {
-  album: 'Ukážka obsahuje jeden album: Lívia a Dano.',
   form: 'Ukážka: formulár sa neodoslal. Napíšte na info@vladotvardzik.sk.',
   lock: 'Ukážka: súkromné galérie klientov nie sú súčasťou dema.',
 };
@@ -105,9 +104,6 @@ $$('[data-demo]').forEach(el => el.addEventListener(el.matches('form') ? 'submit
   e.preventDefault();
   toast(NOTES[el.dataset.demo]);
 }));
-
-/* Tiles of albums that the demo does not include open the sample album */
-if (location.hash === '#ukazka') toast(NOTES.album);
 
 /* Fade in on scroll */
 const seen = new IntersectionObserver(entries => entries.forEach(e => {
