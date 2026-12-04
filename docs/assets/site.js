@@ -106,6 +106,9 @@ $$('[data-demo]').forEach(el => el.addEventListener(el.matches('form') ? 'submit
   toast(NOTES[el.dataset.demo]);
 }));
 
+/* Tiles of albums that the demo does not include open the sample album */
+if (location.hash === '#ukazka') toast(NOTES.album);
+
 /* Fade in on scroll */
 const seen = new IntersectionObserver(entries => entries.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }

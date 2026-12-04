@@ -22,7 +22,7 @@ Each block has two grid areas: `--d` for desktop (24 columns) and `--m` for phon
 
 ## Limits of the demo
 
-- One album is complete: Lívia & Dano. The other tiles show a notice.
+- One album is complete: Lívia & Dano. The other tiles open the same album, with a notice.
 - The contact form does not send data.
 - The private client galleries are not included.
 - `noindex` and [robots.txt](./docs/robots.txt) keep the copy out of search engines. Remove both before a real launch.
