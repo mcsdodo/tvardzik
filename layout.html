@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{title}</title>
+<meta name="description" content="{description}">
+<link rel="icon" href="{root}assets/favicon.png">
+<link rel="preload" href="{root}assets/fonts/pt-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{root}assets/site.css">
+<script src="{root}assets/site.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="{home}"><img src="{root}assets/logo.webp" width="143" height="143" alt="vladotvardzik.sk"></a>
+  <nav class="menu">{nav}</nav>
+  {social}
+  <button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+</header>
+<main>
+{content}</main>
+<footer class="s">
+  <div class="grid" style="--rm:5;--rd:2">
+    <div class="b mc dc" style="--m:2/2/4/10;--d:1/2/2/26"><div class="t"><p class="c"><strong>|</strong> Spoznávať cez rozhovory. Žiť prítomnosťou. Premieňať myšlienky na tvorbu <strong>|</strong></p></div></div>
+    <div class="b ms ds" style="--m:4/2/6/10;--d:2/2/3/26">{social}</div>
+  </div>
+</footer>
+<button class="to-top" aria-label="Späť hore"><svg width="24" height="24" viewBox="0 0 24 24"><polygon points="12,4 4,16 20,16"/></svg></button>
+</body>
+</html>
