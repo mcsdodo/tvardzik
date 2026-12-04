@@ -40,6 +40,26 @@ def contact_form():
     ]) + '<button class="btn" type="submit">Odoslať formulár</button></form>'
 
 
+def album_links(path, root):
+    """Previous and next album, in the order of the tiles on the parent page."""
+    parent = ROOT / "pages" / (path.split("/")[0] + ".html")
+    if "/" not in path or not parent.exists():
+        return ""
+    tiles = re.findall(r'<a href="\{root\}([^"]+)/">.*?<h3>(.*?)</h3>', parent.read_text(encoding="utf-8"))
+    order = [href for href, _ in tiles]
+    if path not in order:
+        return ""
+    i = order.index(path)
+    out = ""
+    if i > 0:
+        out += (f'<a class="prev-album" href="{root}{tiles[i - 1][0]}/"><svg viewBox="0 0 9 16"><path d="M7.3 14.7 2.5 8l4.8-6.8"/></svg>'
+                f'<span>{tiles[i - 1][1]}</span></a>')
+    if i < len(tiles) - 1:
+        out += (f'<a class="next-album" href="{root}{tiles[i + 1][0]}/"><span>{tiles[i + 1][1]}</span>'
+                '<svg viewBox="0 0 9 16"><path d="M1.6 1.2 6.5 8l-4.9 6.7"/></svg></a>')
+    return f'<nav class="albums-nav">{out}</nav>\n'
+
+
 def build():
     layout = (ROOT / "layout.html").read_text(encoding="utf-8")
     for src in sorted((ROOT / "pages").glob("*.html")):
@@ -53,7 +73,7 @@ def build():
             for slug, label in NAV)
         page = layout if meta.get("layout") != "none" else "{content}"
         for key, value in {
-            "content": body, "nav": nav, "form": contact_form(), "arrows": ARROWS, "social": SOCIAL,
+            "content": body + album_links(path, root), "nav": nav, "form": contact_form(), "arrows": ARROWS, "social": SOCIAL,
             "title": html.escape(meta["title"]), "description": html.escape(meta.get("description", "")),
             "home": root or "./", "root": root,
         }.items():
