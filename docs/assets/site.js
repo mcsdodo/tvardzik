@@ -109,5 +109,5 @@ $$('[data-demo]').forEach(el => el.addEventListener(el.matches('form') ? 'submit
 /* Fade in on scroll */
 const seen = new IntersectionObserver(entries => entries.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
-}), { rootMargin: '0px 0px -5% 0px' });
-$$('.b:not(.card) > *, figure, .albums a, .clients li, .carousel li').forEach(el => { el.classList.add('fade'); seen.observe(el); });
+}));
+$$('.b:not(.card) > *, figure, .albums a, .clients li').forEach(el => { el.classList.add('fade'); seen.observe(el); });

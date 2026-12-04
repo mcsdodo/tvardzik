@@ -157,14 +157,14 @@ hr{width:100%;height:1px;border:0;background:currentColor;margin:7px 0}
   .open .burger{color:#000}
   .open .burger i{transform:rotate(45deg) scaleX(.8)}.open .burger i+i{transform:rotate(-45deg) scaleX(.8)}
   .open .top{position:fixed;z-index:40}
-  .open .menu{display:flex;position:fixed;inset:0;flex-direction:column;flex-wrap:nowrap;align-items:center;justify-content:center;gap:31px;background:var(--bg);color:#000;font-size:min(8.5vw,54px);line-height:1;letter-spacing:.04em}
+  .open .menu{display:flex;position:fixed;inset:0;flex-direction:column;flex-wrap:nowrap;align-items:center;justify-content:center;gap:31px;padding-top:31px;background:var(--bg);color:#000;font-size:min(8.5vw,54px);line-height:1;letter-spacing:.04em}
   .open .menu a{padding:0}.open .menu a.on{background-size:100% 1px}
   .open .top .social{display:flex;position:fixed;left:0;right:0;bottom:38px;justify-content:center;gap:15px;color:#000}
   .open .top .social svg{transform:scale(1.2)}
   .open .logo{visibility:hidden}
   .open{overflow:hidden}
-  .carousel{--n:2}
 }
+@media (max-width:999px){.carousel{--n:2}}
 @media (max-width:767px){
   :root{--head:calc(65px + 12vw);--unit:min(1vh,9px)}
   .logo img{width:65px;height:65px}
